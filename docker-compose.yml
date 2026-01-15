@@ -1,0 +1,27 @@
+services:
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - nginx_logs:/var/log/nginx
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - node
+      - python
+
+  node:
+    build: ./node
+    volumes:
+      - node_logs:/var/log/node
+
+  python:
+    build: ./python
+    volumes:
+      - python_logs:/var/log/python
+
+volumes:
+  nginx_logs:
+  node_logs:
+  python_logs:
+
